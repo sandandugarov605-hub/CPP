@@ -5,20 +5,25 @@ using namespace std;
 int main()
 {
     setlocale(0, "Russian");
-    int number1, number2;
+    int number1, number2, del, ost;
 
-    cout << "¬ведите начало диапазона: ";
+    cout << "¬ведите число которое надо поделить: ";
     cin >> number1;
 
-    cout << "¬ведите конец диапазона: ";
+    cout << "¬ведите часло на которое будете делить: ";
     cin >> number2;
 
-    for (int i = number1; i <= number2; i++) {
-        if (i % 3 == 0) {
-            cout << i << endl();
-        }
+    if (number2!=0 && number1>number2)
+    {
+        del = number1/number2;
+        ost = number1%number2;
+        cout<<"деление на цело = "<< del << endl;
+        cout<<"ќстаток от делени€ = "<< ost << endl;
     }
-
+    else
+    {
+        cout<<"ќшибка!"<< endl;
+    }
     return 0;
 }
 
