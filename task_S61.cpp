@@ -3,45 +3,45 @@ using namespace std;
 
 class Bucket {
 public:
-    int obsiy_v, nalitiy_v;
+    int volume, used;
 
     Bucket(int v, int u) {
-        obsiy_v = v;
-        nalitiy_v = u;
+        volume = v;
+        used = u;
     }
 
     void flush() {
-        nalitiy_v = 0;
+        used = 0;
     }
 
     int fill(int v) {
-        int free = obsiy_v - nalitiy_v;
+        int free = volume - used;
 
         if (v <= free) {
-            nalitiy_v += v;
+            used += v;
             return 0;
         }
         else {
-            nalitiy_v = obsiy_v;
+            used = volume;
             return v - free;
         }
     }
 };
 
 int main() {
-    Bucket vedro1(12, 3);
+    Bucket test_01(12, 3);
 
-    cout << "1) " << vedro1.obsiy_v << ", " << vedro1.nalitiy_v << "\n";
+    cout << "1) " << test_01.volume << ", " << test_01.used << "\n";
 
-    int rest = vedro1.fill(14);
+    int rest = test_01.fill(14);
 
-    cout << "2) " << vedro1.nalitiy_v << ", " << rest << "\n";
+    cout << "2) " << test_01.used << ", " << rest << "\n";
 
-    vedro1.flush();
+    test_01.flush();
 
-    rest = vedro1.fill(8);
+    rest = test_01.fill(8);
 
-    cout << "3) " << vedro1.nalitiy_v << ", " << rest << "\n";
+    cout << "3) " << test_01.used << ", " << rest << "\n";
 
     return 0;
 }
